@@ -43,6 +43,9 @@ bom/orders/
 datasheets/
 analysis/*.json
 analysis/*/*.json
+
+# Local Git worktrees
+.worktrees/
 hardware/kicad/*.net
 hardware/kicad/*.xml
 **/__pycache__/

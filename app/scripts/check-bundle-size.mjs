@@ -1,8 +1,11 @@
 import { gzipSync } from "node:zlib";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const DIST_ASSETS_DIR = new URL("../dist/assets/", import.meta.url);
+const DIST_ASSETS_DIR = fileURLToPath(
+  new URL("../dist/assets/", import.meta.url),
+);
 const MAX_TOTAL_RAW_BYTES = 256 * 1024;
 const MAX_TOTAL_GZIP_BYTES = 96 * 1024;
 
@@ -21,7 +24,7 @@ let totalRaw = 0;
 let totalGzip = 0;
 
 for (const file of files) {
-  const absolute = join(DIST_ASSETS_DIR.pathname, file);
+  const absolute = join(DIST_ASSETS_DIR, file);
   const rawBytes = statSync(absolute).size;
   const gzipBytes = gzipSync(readFileSync(absolute), { level: 9 }).byteLength;
   totalRaw += rawBytes;
